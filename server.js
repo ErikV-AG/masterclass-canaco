@@ -70,7 +70,7 @@ setInterval(() => {
 }, 600e3).unref();
 
 const GIROS = ['Agroindustria y campo', 'Industria y manufactura', 'Artesanía', 'Comercio', 'Restaurante o alimentos', 'Hotelería o turismo', 'Servicios profesionales', 'Gobierno o educación', 'Estudiante', 'Otro'];
-const FECHAS = { '6 nov': 'Viernes 6 de noviembre', '13 nov': 'Viernes 13 de noviembre', 'cualquiera': 'Cualquiera de las dos' };
+const FECHAS = { '20 ene': 'Miércoles 20 de enero de 2027', '27 ene': 'Miércoles 27 de enero de 2027', 'cualquiera': 'Cualquiera de las dos (20 o 27 de enero)' };
 const limpiar = (v, max) => String(v ?? '').trim().slice(0, max);
 
 app.post('/api/registro', limitar, async (req, res) => {

@@ -55,3 +55,10 @@ Solo cambian los archivos de `public/`; `server.js`, la base de datos, `/api/reg
 ## Seguimiento por canal
 
 Agrega `?origen=<canal>` al enlace que compartes (por ejemplo `?origen=facebook` o `?origen=whatsapp`; también se acepta `utm_source`). El canal se guarda con cada registro y el panel muestra el conteo por canal. Sin parámetro, el registro aparece como `directo`; quien llega desde el botón «Invitar por WhatsApp» de la confirmación aparece como `invitacion`.
+
+## Edición enero 2027 con SEDECO Michoacán
+
+- Fechas: miércoles 20 y 27 de enero de 2027, 6:00 p. m. (hora de la Ciudad de México), en línea y en vivo. La masterclass se repite; cada persona elige una fecha o «cualquiera de las dos».
+- Valores del formulario: `20 ene`, `27 ene` y `cualquiera` (en `public/registro.js` y `server.js`). Los registros de noviembre se conservan en la base con su fecha original.
+- Línea gráfica según la Guía gráfica del Gobierno del Estado de Michoacán (https://michoacan.gob.mx/guia-grafica/) y el sitio de SEDECO: guinda `#911A3A` como color dominante y para el texto sobre blanco, dorado `#BD9868` como acento, rosa `#C83182` y gris `#ADADAD` de apoyo. Tipografía Figtree como sustituto libre de Gibson, la fuente oficial.
+- Logos de gobierno: se llaman desde el CDN oficial, como pide la guía (`https://michoacan.gob.mx/cdn/img/logos/dependencias/sedeco.svg` y `https://michoacan.gob.mx/images/logo-gris.png`); no se guardan copias en el repo. La dependencia va arriba a la izquierda. `public/img/academia-global-color.png` es la versión del logo de Academia Global para fondo blanco.

@@ -3,8 +3,8 @@
   var form = $('registro-form'), gracias = $('registro-gracias'), resumen = $('registro-error'), enviar = $('registro-enviar');
   if (!form) return;
 
-  var FECHAS = { '6 nov': 'Viernes 6 de noviembre', '13 nov': 'Viernes 13 de noviembre', 'cualquiera': 'Cualquiera de las dos (te confirmamos cuál)' };
-  var GCAL = { '6 nov': '20261106T180000/20261106T190000', '13 nov': '20261113T180000/20261113T190000' };
+  var FECHAS = { '20 ene': 'Miércoles 20 de enero', '27 ene': 'Miércoles 27 de enero', 'cualquiera': 'Cualquiera de las dos (te confirmamos cuál)' };
+  var GCAL = { '20 ene': '20270120T180000/20270120T190000', '27 ene': '20270127T180000/20270127T190000' };
   var intento = false;
   var ENVIAR_HTML = enviar.innerHTML;
 
@@ -35,7 +35,7 @@
 
   function reglas(d) {
     var e = {};
-    if (!d.fecha) e.fecha = 'Elige el viernes que prefieres.';
+    if (!d.fecha) e.fecha = 'Elige el día que prefieres.';
     if (!d.nombre) e.nombre = 'Escribe tu nombre completo.';
     if (d.whatsapp.replace(/\D/g, '').length !== 10) e.whatsapp = 'Escribe los 10 dígitos de tu WhatsApp, sin +52.';
     if (!d.giro) e.giro = 'Selecciona el sector que más se parece al tuyo.';
@@ -153,7 +153,7 @@
     cv.width = R0.width * dpr; cv.height = R0.height * dpr;
     var ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
     var ox = Ri.left - R0.left + Ri.width / 2, oy = Ri.top - R0.top + Ri.height / 2;
-    var colores = ['#D9A441', '#4F6B22', '#071552', '#E8821E', '#C9CFEA', '#9DB36B'], piezas = [];
+    var colores = ['#911A3A', '#BD9868', '#C83182', '#E2C79F', '#4A001F', '#E8821E'], piezas = [];
     for (var i = 0; i < 46; i++) {
       var ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.5, vel = 3 + Math.random() * 5.5;
       piezas.push({ x: ox, y: oy, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel, w: 4 + Math.random() * 4, h: 6 + Math.random() * 5,
@@ -184,10 +184,10 @@
     var cal = $('gracias-calendario');
     if (GCAL[d.fecha]) {
       cal.hidden = false;
-      cal.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Masterclass IA potenciada por humanos · Academia Global') +
+      cal.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Masterclass IA potenciada por humanos · Academia Global y SEDECO Michoacán') +
         '&dates=' + GCAL[d.fecha] + '&ctz=America/Mexico_City&details=' + encodeURIComponent('Tres sesiones de 20 minutos. Los detalles de acceso llegan por WhatsApp.') + '&location=' + encodeURIComponent('En línea; el enlace de acceso llega por WhatsApp');
     } else { cal.hidden = true; }
-    $('gracias-invitar').href = 'https://wa.me/?text=' + encodeURIComponent('Me registré a la masterclass «IA potenciada por humanos» de Academia Global, en línea el viernes 13 de noviembre a las 6:00 p. m. Regístrate aquí: ' + location.origin + location.pathname + '?origen=invitacion');
+    $('gracias-invitar').href = 'https://wa.me/?text=' + encodeURIComponent('Me registré a la masterclass «IA potenciada por humanos» de Academia Global y SEDECO Michoacán, en línea el miércoles 20 o 27 de enero a las 6:00 p. m. Regístrate aquí: ' + location.origin + location.pathname + '?origen=invitacion');
     form.hidden = true; gracias.hidden = false;
     campanita();
     confeti();
